@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SATSAID Cerca | Beneficios - Servicios - Convenios</title>
+
+    <meta name="description"
+        content="Mapa interactivo de beneficios para afiliados SATSAID Rosario.">
+
+    <link rel="icon" href="img/logo.png">
+
+    <!-- Leaflet -->
+    <link rel="stylesheet"
+        href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"/>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/estilos.css">
+    <link rel="stylesheet" href="css/responsive.css">
+
+</head>
+
+<body>
+
+<div id="app">
+
+    <!-- ================= HEADER ================= -->
+
+    <header>
+
+        <div class="logo">
+
+            <img src="img/logo.png">
+
+            <div>
+
+                <h1>SATSAID Cerca</h1>
+
+                <span>Beneficios · Servicios · Convenios</span>
+
+            </div>
+
+        </div>
+
+        <div class="busqueda">
+
+            <i class="fa-solid fa-magnifying-glass"></i>
+
+            <input
+                id="txtBuscar"
+                type="text"
+                placeholder="Buscar beneficio..."
+            >
+
+        </div>
+
+    </header>
+
+    <!-- ================= CONTENIDO ================= -->
+
+    <section id="contenido">
+
+        <!-- ================= MENU ================= -->
+
+        <aside id="sidebar">
+
+            <div class="tituloSidebar">
+
+                Categorías
+
+            </div>
+
+            <nav>
+
+                <button class="categoria active" data-cat="Todos">
+
+                    <i class="fa-solid fa-layer-group"></i>
+
+                    Todos
+
+                </button>
+
+                <button class="categoria" data-cat="SATSAID">
+
+                    <i class="fa-solid fa-building"></i>
+
+                    SATSAID
+
+                </button>
+
+                <button class="categoria" data-cat="Camping">
+
+                    <i class="fa-solid fa-campground"></i>
+
+                    Camping
+
+                </button>
+
+                <button class="categoria" data-cat="Automotor">
+
+                    <i class="fa-solid fa-car"></i>
+
+                    Automotor
+
+                </button>
+
+                <button class="categoria" data-cat="Salud">
+
+                    <i class="fa-solid fa-heart-pulse"></i>
+
+                    Salud
+
+                </button>
+
+                <button class="categoria" data-cat="Gastronomía">
+
+                    <i class="fa-solid fa-utensils"></i>
+
+                    Gastronomía
+
+                </button>
+
+                <button class="categoria" data-cat="Cursos">
+
+                    <i class="fa-solid fa-graduation-cap"></i>
+
+                    Cursos
+
+                </button>
+
+                <button class="categoria" data-cat="Comercios">
+
+                    <i class="fa-solid fa-store"></i>
+
+                    Comercios
+
+                </button>
+
+            </nav>
+
+            <div class="tituloSidebar">
+
+                Beneficios
+
+            </div>
+
+            <div id="listaBeneficios">
+
+            </div>
+
+        </aside>
+
+        <!-- ================= MAPA ================= -->
+
+        <main>
+
+            <div id="map"></div>
+
+        </main>
+
+        <!-- ================= PANEL ================= -->
+
+        <aside id="panelInfo">
+
+            <div class="iconoGrande">
+
+                <i class="fa-solid fa-location-dot"></i>
+
+            </div>
+
+            <h2>
+
+                Seleccioná un beneficio
+
+            </h2>
+
+            <p>
+
+                Elegí un beneficio del listado o hacé clic en un marcador del mapa.
+
+            </p>
+
+            <hr>
+
+            <div class="datos">
+
+                <div>
+
+                    <i class="fa-solid fa-location-dot"></i>
+
+                    <span id="direccion"></span>
+
+                </div>
+
+                <div>
+
+                    <i class="fa-solid fa-phone"></i>
+
+                    <span id="telefono"></span>
+
+                </div>
+
+                <div>
+
+                    <i class="fa-brands fa-whatsapp"></i>
+
+                    <span id="whatsapp"></span>
+
+                </div>
+
+                <div>
+
+                    <i class="fa-solid fa-gift"></i>
+
+                    <span id="beneficio"></span>
+
+                </div>
+
+            </div>
+
+            <div class="acciones">
+
+                <button id="btnRuta">
+
+                    <i class="fa-solid fa-route"></i>
+
+                    Llevarme ahí
+
+                </button>
+
+                <button id="btnLlamar">
+
+                    <i class="fa-solid fa-phone"></i>
+
+                    Llamar
+
+                </button>
+
+                <button id="btnWhatsapp">
+
+                    <i class="fa-brands fa-whatsapp"></i>
+
+                    WhatsApp
+
+                </button>
+
+                <button id="btnWeb">
+
+                    <i class="fa-solid fa-globe"></i>
+
+                    Sitio Web
+
+                </button>
+
+            </div>
+
+        </aside>
+
+    </section>
+
+</div>
+
+<!-- ================= LIBRERIAS ================= -->
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<!-- ================= DATOS ================= -->
+
+<script src="datos/beneficios.json"></script>
+
+<!-- ================= APP ================= -->
+
+<script src="js/iconos.js"></script>
+<script src="js/mapa.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/buscador.js"></script>
+<script src="js/filtros.js"></script>
+<script src="js/app.js"></script>
+
+</body>
+
+</html>
