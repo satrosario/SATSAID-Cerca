@@ -1,0 +1,14 @@
+const beneficios = [
+  {
+    id: 1,
+    nombre: "Camping SATSAID",
+    categoria: "Camping",
+    lat: -32.95,
+    lng: -60.65,
+    direccion: "...",
+    telefono: "...",
+    whatsapp: "...",
+    web: "...",
+    beneficio: "Uso exclusivo para afiliados"
+  }
+];
